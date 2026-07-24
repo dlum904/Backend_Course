@@ -1,0 +1,66 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js" // This is the Prisma Client JS generator, which generates a type-safe database client for Node.js and TypeScript
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Define your database models, relations, and constraints here
+model User {
+  id              String          @id @default(uuid())
+  email           String          @unique
+  name            String
+  password        String
+  createdAt       DateTime        @default(now())
+
+  // Relations
+  movies          Movie[]         // One-to-many relation with Movie
+  watchlistItems  WatchlistItem[] // One-to-many relation with WatchlistItem
+}
+
+model Movie {
+  id              String          @id @default(uuid())
+  title           String
+  overview        String?
+  releaseYear     Int
+  genres          String[]        @default([])
+  runtime         Int?
+  postURL         String?
+  createdBy       String
+  createdAt       DateTime        @default(now())
+
+  // Relations
+  creator         User            @relation(fields: [createdBy], references: [id], onDelete: Cascade) // One-to-many relation with User.
+  watchlistItems  WatchlistItem[] // One-to-many relation with WatchlistItem
+}
+
+model WatchlistItem {
+  id              String          @id @default(uuid())
+  userId          String
+  movieId         String
+  status          WatchStatus     @default(PLANNED)
+  rating          Int?
+  notes           String?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @default(now())
+
+  // Relations
+  user            User            @relation(fields: [userId], references: [id], onDelete: Cascade) // One-to-many relation with User
+  movie           Movie           @relation(fields: [movieId], references: [id], onDelete: Cascade) // One-to-many relation with Movie
+
+  @@unique([userId, movieId]) // Ensure that both userId and movieId are unique together. ie. a user can only have one watchlist item for a movie.
+}
+
+// Define an enum for the watch status of a movie in the watchlist
+enum WatchStatus {
+  PLANNED
+  WATCHING
+  COMPLETED
+  DROPPED
+}
