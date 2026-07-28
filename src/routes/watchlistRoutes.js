@@ -1,5 +1,5 @@
 import express from 'express';
-import { addToWatchlist } from '../controllers/watchlistController.js';
+import { addToWatchlist, removeFromWatchlist, updateWatchlistItem } from '../controllers/watchlistController.js';
 import { authMiddleware } from '../middleware/authMiddleware.js'
 
 const router = express.Router();
@@ -13,8 +13,9 @@ router.use(authMiddleware);
 router.post('/', addToWatchlist);
 
 //{baseurl}/watchlist/:id
-// router.delete('/:id', deleteFromWatchlist);
+router.delete('/:id', removeFromWatchlist);
 
-
+//{baseurl}/watchlist/:id
+router.put('/:id', updateWatchlistItem);
 
 export default router;

@@ -86,4 +86,111 @@ const addToWatchlist = async (req, res) => {
 
 }
 
-export { addToWatchlist }
+/**
+ * Removes a movie from the watchlist
+ * @param {Object} req - The request object
+ * @param {Object} res - The response object
+ * @returns {Object} - The response object
+ */
+const removeFromWatchlist = async (req, res) => {
+
+	console.log("watchlistController.js: removeFromWatchlist called:", req.params);
+	console.log("watchlistController.js: req.user:", req.user);
+
+	// Get the watchlistItemId from the request parameters in the URL
+	const watchlistItemId = req.params.id;
+
+	// If the watchlistItemId is not provided, return a 400 error
+	if (!watchlistItemId) {
+		return res
+			.status(400)
+			.json({ message: "Must include watchlistItemId"});
+	}
+
+	// Find the watchlistItem in the database
+	const watchlistItem = await prisma.watchlistItem.findUnique({
+		where: { id: watchlistItemId }
+	})
+
+	// If the watchlistItem is not found, return a 400 error
+	if (!watchlistItem) {
+
+		return res
+			.status(404)
+			.json({ message: "Watchlist item not found." });
+
+	}
+
+	// If the watchlistItem is not owned by the user, return a 403 error
+	if (watchlistItem.userId !== req.user.id) {
+
+		return res
+			.status(403)
+			.json({ error: 'Not allowed to remove this watchlist item.' })
+
+	}
+
+	// Delete the watchlistItem from the database
+	const deletedWatchlistItem = await prisma.watchlistItem.delete({
+		where: { id: watchlistItemId }
+	});
+
+	// Return a success message
+	return res
+		.status(200)
+		.json({
+				status: "Success",
+				data: { deletedWatchlistItem }
+		});
+}
+
+/**
+ * Updates a watchlist item
+ * @param {Object} req - The request object
+ * @param {Object} res - The response object
+ * @returns {Object} - The response object
+ */
+const updateWatchlistItem = async (req, res) => {
+
+	console.log("watchlistController.js: updateWatchlistItem called:", req.body);
+	console.log("watchlistController.js: req.user:", req.user);
+
+	const body = req.body;
+	const {status, rating, notes} = body;
+	const watchlistItemId = req.params.id;
+
+	// Find the watchlistItem in the database
+	const watchlistItem = await prisma.watchlistItem.findUnique({
+		where: { id: watchlistItemId }
+	});
+
+	// If the watchlistItem is not found, return a 404 error
+	if (!watchlistItem) {
+		return res
+			.status(404)
+			.json({message: "Watchlist Item not found."});
+	}
+	
+	// If the watchlistItem is not owned by the user, return a 403 error
+	if (watchlistItem.userId !== req.user.id) {
+
+		return res
+			.status(403)
+			.json({ error: 'Not allowed to update this watchlist item.' })
+
+	}
+
+	// Update the watchlistItem in the database
+	const updatedWatchlistItem = await prisma.watchlistItem.update({
+		where: { id: watchlistItemId },
+		data: { status, rating, notes }
+	});
+
+	// Return a success message
+	return res
+		.status(200)
+		.json({ status: "Success", data: { updatedWatchlistItem } });
+
+}
+
+export { addToWatchlist, removeFromWatchlist, updateWatchlistItem };
