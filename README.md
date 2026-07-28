@@ -59,6 +59,11 @@ npm install jsonwebtoken
 ```
 - Installs JWT
 
+```
+npm install zod
+```
+- Installs zod middleware. Used for validating requests against a schema
+
 
 #Middleware
 - Existsbetween request and response.
