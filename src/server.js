@@ -57,18 +57,18 @@ app.use('/watchlist', watchlistRoutes);
 
 
 
-// Example Chainable route handlers for /novels
-app
-	.route('/novels')
-	.get((req, res) => {
-		res.json({ message: 'List of novels' });
-	})
-	.post((req, res) => {
-		res.json({ message: 'Add a new novel' });
-	})
-	.put((req, res) => {
-		res.json({ message: 'Update a novel' });
-	})
-	.delete((req, res) => {
-		res.json({ message: 'Delete a novel' });
-	});
+// // Example Chainable route handlers for /novels
+// app
+// 	.route('/novels')
+// 	.get((req, res) => {
+// 		res.json({ message: 'List of novels' });
+// 	})
+// 	.post((req, res) => {
+// 		res.json({ message: 'Add a new novel' });
+// 	})
+// 	.put((req, res) => {
+// 		res.json({ message: 'Update a novel' });
+// 	})
+// 	.delete((req, res) => {
+// 		res.json({ message: 'Delete a novel' });
+// 	});

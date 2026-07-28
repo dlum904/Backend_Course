@@ -41,10 +41,12 @@ npm install dotenv
 ```
 - dotenv allows us to use the .env file so we can store environmental vars that we dont want to expose
 
+
 ```
 npm prisma migrate dev --name "message_here"
 ```
 - migrates prisma schema changes to DB
+
 
 ```
 npx prisma generate
@@ -56,3 +58,9 @@ npx prisma generate
 npm install jsonwebtoken
 ```
 - Installs JWT
+
+
+#Middleware
+- Existsbetween request and response.
+- Used to inspect modify or reject data.
+- Auth, logging, error handling etc...

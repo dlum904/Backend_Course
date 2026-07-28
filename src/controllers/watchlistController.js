@@ -11,7 +11,8 @@ const addToWatchlist = async (req, res) => {
 	const body = req.body;
 	console.log("watchlistController.js: addToWatchlist called:", body);
 
-	const {movieId, status, rating, notes, userId} = body;
+	const {movieId, status, rating, notes} = body;
+	const userId = req.user.id;
 
 	// Check if title provided
 	if (!movieId) {
@@ -39,7 +40,8 @@ const addToWatchlist = async (req, res) => {
 			const existingWatchlist = await prisma.watchlistItem.findUnique({
 				where: {
 					userId_movieId: {	// userId and movieId are unique together, so we use this syntax to find the existing watchlist item
-						userId, movieId
+						userId,
+						movieId
 					}
 				}
 			});
